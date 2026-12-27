@@ -1,5 +1,6 @@
 package com.example.demo421.controller;
 
+import com.example.demo421.BookPatchRequest;
 import com.example.demo421.ResourceNotFoundException;
 import com.example.demo421.entity.Book;
 import com.example.demo421.repository.BookRepository;
@@ -32,14 +33,16 @@ class BookController {
         return "deleted Book where id = " + id;
     };
 
-    @PatchMapping
-    public Book updateBook(@RequestBody Book book) {
-      Book book1 = bookService.findById(book.getId()).orElseThrow(()->new ResourceNotFoundException("Book not found with id " + book.getId()));
-
-      book1.setAuthor(book.getAuthor());
-      book1.setName(book.getName());
-      return bookService.save(book1);
+    @PutMapping("{id}")
+    public Book updateBook(@RequestBody Book book, @PathVariable Long id) {
+        book.setId(id);
+      return bookService.save(book);
     };
+
+    @PatchMapping("{id}")
+    public Book patchBook(@RequestBody BookPatchRequest request, @PathVariable Long id) {
+        return bookService.partialUpdate(id,request);
+    }
 
     @GetMapping("/listAll")
     public List<Book> getAllBooks() {
