@@ -38,5 +38,13 @@ public class Book {
         return id;
     }
 
+    public Book(){
 
+    }
+
+    public Book(Long id, String name, String author) {
+        this.id = id;
+        this.name = name;
+        this.author = author;
+    }
 }

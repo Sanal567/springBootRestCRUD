@@ -39,8 +39,8 @@ public class BookService {
     public Book partialUpdate(Long id, BookPatchRequest request) {
         Book existingBook = bookRepository.findById(id).orElseThrow(()->new EntityNotFoundException("User not found"));
 
-        if(request.getNname()!=null)
-            existingBook.setName( request.getNname());
+        if(request.getName()!=null)
+            existingBook.setName( request.getName());
 
         if (request.getAuthor()!=null)
             existingBook.setAuthor( request.getAuthor());

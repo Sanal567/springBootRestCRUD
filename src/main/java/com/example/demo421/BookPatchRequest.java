@@ -2,7 +2,7 @@ package com.example.demo421;
 
 public class BookPatchRequest {
 
-    private String nname;
+    private String name;
 
     private String author;
 
@@ -14,8 +14,8 @@ public class BookPatchRequest {
         this.author = author;
     }
 
-    public String getNname() {
-        return nname;
+    public String getName() {
+        return name;
     }
-    public void setNname(String nname) {}
+    public void setName(String name) {}
 }
